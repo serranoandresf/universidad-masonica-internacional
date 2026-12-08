@@ -3,9 +3,11 @@ name: UMI campus validation and image build
 on:
   push:
     branches:
+      - main
       - umi-moodle-campus
   pull_request:
     branches:
+      - main
       - umi-moodle-campus
 
 permissions:

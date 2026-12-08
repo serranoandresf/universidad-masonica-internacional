@@ -1,32 +1,41 @@
 # Universidad Masónica Internacional (UMI)
 
-Este repositorio conserva la transición del proyecto anterior **ACADEMIA** hacia su producto institucional definitivo: **Universidad Masónica Internacional (UMI)**.
+Este repositorio contiene **únicamente el producto institucional UMI**: su campus, configuración, documentación académica, herramientas de validación y despliegue. No es un repositorio de una aplicación genérica de academia.
 
-## Fuente de verdad
+## Plataforma central
+
 - **Campus y expediente académico:** Moodle 5.3.2.
-- **Base de datos:** PostgreSQL 18, persistente.
-- **Archivos de cursos y entregas:** volumen persistente de Moodle.
-- **Sesiones:** Redis.
-- **Interfaz institucional:** tema Boost de Moodle con la identidad visual UMI.
-- **Idioma de instalación:** español.
-- **Zona horaria de servidor:** America/Bogota.
+- **Base de datos:** PostgreSQL 18 persistente.
+- **Sesiones y caché:** Redis.
+- **Archivos de cursos y entregas:** almacenamiento persistente de Moodle.
+- **Interfaz institucional:** tema Boost configurado con identidad visual UMI.
+- **Idioma inicial:** español.
+- **Zona horaria:** America/Bogota.
 
-La aplicación PWA anterior se archiva en `legacy/academia-pwa/` como referencia y fuente auxiliar. Sus datos `localStorage` e `IndexedDB` no sustituyen el expediente central de Moodle.
+Moodle/PostgreSQL será la fuente de verdad académica. Los datos del navegador no serán fuente de progreso oficial.
+
+## Estructura del proyecto
+
+- `services/moodle/`: imagen y configuración del campus.
+- `ops/`: catálogo de categorías/cursos, estrategia de importación, gobernanza, apariencia, validación y aceptación.
+- `.github/workflows/umi-ci.yml`: validación de catálogos y construcción automatizada de la imagen.
 
 ## Provisión académica
-- `ops/UMI_Mapa_Categorias_Moodle_v1.csv`: mapa de categorías.
+
+- `ops/UMI_Mapa_Categorias_Moodle_v1.csv`: mapa de categorías académicas.
 - `ops/UMI_Moodle_Course_Upload_Shells_v1.csv`: 18 cascarones ocultos.
 - `ops/UMI_Course_Migration_Matrix.md`: estrategia de migración por nivel.
-- `ops/UMI_A1_1_Question_Bank_Import_Plan.md`: plan de importación privada de los bancos GIFT A1.1 localizados; no contiene respuestas.
-- `ops/UMI_Legacy_Academia_Data_Preservation.md`: guía de rescate de datos locales antes de abandonar la PWA.
-- `ops/audit_legacy_backup.py`: auditor de integridad/inventario del JSON exportado (no modifica el archivo ni adjudica calificaciones).
-- `ops/UMI_Campus_Deployment_and_Acceptance.md`: configuración y pruebas.
-- `ops/UMI_Admissions_Privacy_and_Governance_Gate.md`: control de decisión de admisiones, privacidad y protección de menores.
+- `ops/UMI_A1_1_Question_Bank_Import_Plan.md`: plan de importación de los bancos de preguntas A1.1.
+- `ops/UMI_Source_Data_Import_Guide.md`: procedimiento para examinar datos fuente exportados de navegadores antes de decidir si son migrables.
+- `ops/audit_source_backup.py`: auditor de integridad estructural; no adjudica calificaciones.
+- `ops/UMI_Campus_Deployment_and_Acceptance.md`: configuración y pruebas de aceptación.
+- `ops/UMI_Admissions_Privacy_and_Governance_Gate.md`: control de admisiones, privacidad y protección de menores.
+- `ops/UMI_Boost_Raw_SCSS_v1.scss`: propuesta visual para Boost.
 
-## Código del campus
-El servicio Moodle se construye desde `services/moodle/`. La rama `umi-moodle-campus` prepara el código para revisión y despliegue en un entorno de pruebas.
+## Estado real
 
-## Estado
-La existencia de código, CSV o paquetes **no significa** que el campus esté publicado, que haya usuarios activos o que se hayan importado cursos. Antes de abrir matrículas deben completarse dominio y HTTPS, instalación, respaldo restaurable de base de datos y archivos, roles/admisiones, configuración académica, importación piloto y pruebas de persistencia.
+El código está preparado en la rama principal y ha superado la validación de catálogos, la prueba interna del auditor y la construcción automatizada de la imagen Moodle. **Eso no significa que el campus esté desplegado, publicado o listo para matricular estudiantes.** Aún se requieren la instalación en Railway, dominio y HTTPS, cuenta administrativa, respaldos restaurables, política de admisiones, importación piloto y pruebas de persistencia entre dispositivos.
 
-Moodle se descarga desde el sitio oficial y conserva su licencia GPL-3.0-or-later. Las imágenes base y dependencias mantienen sus licencias respectivas.
+Todos los cursos de provisión están ocultos. No abrir matrículas ni activar autoinscripción hasta completar las puertas de aceptación.
+
+Moodle se descarga desde su sitio oficial y conserva su licencia GPL-3.0-or-later. Las imágenes base y dependencias mantienen sus licencias respectivas.

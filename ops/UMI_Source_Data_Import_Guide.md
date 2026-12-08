@@ -1,4 +1,4 @@
-# UMI — preservación de datos de la antigua aplicación ACADEMIA
+# UMI — preservación de datos de la aplicación fuente anterior
 
 **Objetivo:** rescatar, con evidencia, los materiales y el estado de estudio que permanezcan en los navegadores donde se utilizó la PWA anterior.  
 **Importante:** la exportación no significa que esos datos ya estén incorporados a Moodle.
@@ -40,7 +40,7 @@ La copia automática diaria es distinta: el código de la PWA guarda el objeto d
 
 ## 4. Reglas de migración al expediente UMI
 
-El JSON de ACADEMIA es una fuente histórica local, no un expediente académico oficial. Antes de incorporarlo:
+El JSON de la aplicación fuente es una fuente histórica local, no un expediente académico oficial. Antes de incorporarlo:
 
 - Validar que `app` sea `academia-ingles-v1`.
 - Registrar nombre/hash del archivo de respaldo, fecha de recepción y origen declarado.

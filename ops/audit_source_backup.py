@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only structural audit for a manual export from the legacy Academia PWA.
+"""Read-only structural audit for an exported source-data JSON backup.
 
 The report intentionally excludes state values, media payloads, names, and answers.
 It never mutates the input file and does not turn historical local activity into
