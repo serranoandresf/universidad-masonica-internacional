@@ -1,0 +1,97 @@
+/*
+ * UNIVERSIDAD MASÓNICA INTERNACIONAL
+ * Boost theme enhancement for Moodle 5.3.x.
+ * Apply in Site administration > Appearance > Themes > Boost > Advanced settings > Raw SCSS.
+ * CSS-only; no Moodle core templates are overridden.
+ */
+:root {
+    --umi-navy: #17324d;
+    --umi-navy-deep: #10263b;
+    --umi-gold: #b69a62;
+    --umi-gold-soft: #d9c89f;
+    --umi-focus: #8a5a00;
+    --umi-link-light: #17577d;
+    --umi-link-dark: #a8d0f0;
+    --umi-content-max: 1180px;
+}
+html[data-bs-theme="light"],
+html:not([data-bs-theme="dark"]) { --umi-link: var(--umi-link-light); }
+html[data-bs-theme="dark"] { --umi-link: var(--umi-link-dark); }
+
+body { line-height: 1.55; }
+#page.drawers, #page-wrapper { min-height: 100vh; }
+.navbar.fixed-top,
+.navbar[data-region="navbar"] {
+    background-color: var(--umi-navy) !important;
+    border-bottom: 3px solid var(--umi-gold);
+    box-shadow: 0 2px 10px rgba(16, 38, 59, .12);
+}
+.navbar .navbar-brand, .navbar .nav-link, .navbar .navbar-toggler,
+.navbar .editmode-switch-form .form-check-label,
+.navbar .usermenu .dropdown-toggle, .navbar .popover-region-toggle {
+    color: #fff !important;
+}
+.navbar .nav-link:hover, .navbar .navbar-brand:hover,
+.navbar .usermenu .dropdown-toggle:hover { color: var(--umi-gold-soft) !important; }
+.navbar .dropdown-menu, .navbar .popover-region-container {
+    background-color: var(--bs-body-bg);
+    color: var(--bs-body-color);
+    border-color: var(--bs-border-color);
+}
+#page.drawers .main-inner, #page.drawers .secondary-navigation,
+#page-header, #page-content { max-width: var(--umi-content-max); }
+#page.drawers .main-inner { margin-left: auto; margin-right: auto; }
+
+.card, .dashboard-card, .coursebox, .block, .activity-item,
+.path-mod .generalbox, .path-course-view .section.main { border-radius: .75rem; }
+.card, .dashboard-card, .coursebox, .block {
+    border-color: var(--bs-border-color);
+    box-shadow: 0 3px 12px rgba(16, 38, 59, .045);
+}
+.card-header, .block .card-title, .coursebox .info { border-bottom-color: var(--bs-border-color); }
+.dashboard-card .dashboard-card-img, .coursebox .courseimage {
+    border-top-left-radius: .75rem; border-top-right-radius: .75rem;
+}
+#page-header { padding-top: .5rem; padding-bottom: .5rem; }
+.breadcrumb { font-size: .925rem; }
+.breadcrumb a, a:not(.btn):not(.dropdown-item) { color: var(--umi-link); }
+a:not(.btn):not(.dropdown-item):hover { text-decoration: underline; }
+
+.btn-primary, .btn-primary:focus {
+    background-color: var(--umi-navy); border-color: var(--umi-navy);
+}
+.btn-primary:hover, .btn-primary:active {
+    background-color: var(--umi-navy-deep); border-color: var(--umi-navy-deep);
+}
+.btn-outline-primary { color: var(--umi-link); border-color: var(--umi-link); }
+.btn-outline-primary:hover {
+    background-color: var(--umi-navy); border-color: var(--umi-navy); color: #fff;
+}
+.progress { border-radius: 999px; overflow: hidden; }
+.progress-bar { background-color: #29745c; }
+.form-control, .form-select, .custom-select, textarea { border-radius: .5rem; }
+:focus-visible, .btn:focus-visible, a:focus-visible, button:focus-visible,
+input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 3px solid var(--umi-focus) !important; outline-offset: 2px; box-shadow: none !important;
+}
+.table, .generaltable { --bs-table-border-color: var(--bs-border-color); }
+.table th, .generaltable th { font-weight: 650; }
+.pagelayout-login #page {
+    background: radial-gradient(circle at 85% 12%, rgba(182, 154, 98, .11), transparent 28%), var(--bs-body-bg);
+}
+.pagelayout-login #page .card {
+    border-top: 4px solid var(--umi-gold);
+    box-shadow: 0 12px 36px rgba(16, 38, 59, .10);
+}
+@media (max-width: 767.98px) {
+    #page.drawers .main-inner { padding-left: .75rem; padding-right: .75rem; }
+    .navbar .navbar-brand { max-width: 58vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .card, .dashboard-card, .coursebox, .block { border-radius: .625rem; }
+    .btn, .form-control, .form-select { min-height: 2.75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important; animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important; transition-duration: .01ms !important;
+    }
+}
