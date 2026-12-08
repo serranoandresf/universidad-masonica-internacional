@@ -22,5 +22,8 @@ jobs:
       - name: Validate academic category and course catalogs
         run: python3 ops/validate_catalog.py
 
+      - name: Test legacy backup auditor
+        run: python3 ops/audit_legacy_backup.py --self-test
+
       - name: Build pinned UMI Moodle image
         run: docker build --pull --tag umi-moodle:ci services/moodle
