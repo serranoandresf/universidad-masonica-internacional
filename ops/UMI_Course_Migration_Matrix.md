@@ -22,7 +22,7 @@ Archivos de provisión:
 
 | Nivel | Base documental encontrada | Estado que debe respetarse |
 |---|---|---|
-| A1 | Material A1.1 existente y evidencia de 41 lecciones HTML/390 preguntas en auditorías previas | No declarar listo el nivel completo hasta localizar y revisar A1.1–A1.6 |
+| A1 | La auditoría de trazabilidad no localizó los seis expedientes/ZIP completos A1.1–A1.6. Se localizaron por separado dos fuentes GIFT de A1.1: práctica (50 ítems: 40 selección múltiple + 10 respuesta corta) y evaluación final (20 ítems de selección múltiple), ambas con IDs únicos. | Tratar los bancos como fuentes separadas pendientes de revisión/importación. No declarar A1.1 completo: faltan el expediente completo y las guías de estudiante/docente localizadas en esta auditoría. Revisar respuesta corta SA10 manualmente. |
 | A2 | Índice curricular y bancos parciales preliminares | Paquetes por unidad no localizados en la auditoría; recuperar desde repositorio/custodio |
 | B1 | Índice curricular y bancos parciales preliminares | Paquetes por unidad no localizados en la auditoría; recuperar desde repositorio/custodio |
 | B2 | Seis paquetes núcleo B2.1–B2.6; archivos y hashes informados como íntegros | Firmar el mapa B2.1→U19 ... B2.6→U24 antes de liberar; B2.7–B2.10 suplementarios |
@@ -32,6 +32,8 @@ Archivos de provisión:
 La existencia de un archivo o un hash válido demuestra integridad documental, no aprobación pedagógica ni importación Moodle.
 
 ## 4. Cómo importar cada paquete
+
+Para el piloto específico A1.1, seguir `UMI_A1_1_Question_Bank_Import_Plan.md`. Los GIFT localizados son fuentes privadas de preguntas; no copiarlos a este repositorio público. La categoría interna del archivo de práctica requiere normalización en una copia de staging antes de importar.
 
 1. Identificar el shortname del curso-nivel.
 2. Confirmar código, título, versión y manifiesto SHA-256.
