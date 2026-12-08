@@ -12,7 +12,7 @@
 | Nombre completo | Universidad Masónica Internacional |
 | Nombre corto | UMI |
 | Idioma inicial | Español (`es`) |
-| Zona horaria del servidor | `America/Bogota` |
+| Zona horaria de PHP y del sitio | `America/Bogota` |
 | Tema | Boost |
 | Azul institucional | `#17324D` |
 | Dorado institucional | `#B69A62` |
@@ -68,7 +68,7 @@ Nunca incluir valores secretos en commits o documentación pública.
 8. Hacer backup de PostgreSQL y `moodledata`; restaurar en un entorno separado.
 9. Probar permisos de estudiante, docente y administrador.
 
-No abrir matrículas hasta superar las pruebas críticas.
+No abrir matrículas hasta superar las pruebas críticas. La zona horaria del sitio se fija mediante la CLI oficial de configuración de Moodle en cada arranque.
 
 ## Reglas académicas
 

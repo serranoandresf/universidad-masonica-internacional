@@ -1,0 +1,26 @@
+name: UMI campus validation and image build
+
+on:
+  push:
+    branches:
+      - umi-moodle-campus
+  pull_request:
+    branches:
+      - umi-moodle-campus
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-build:
+    name: Validate catalog and build Moodle image
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Validate academic category and course catalogs
+        run: python3 ops/validate_catalog.py
+
+      - name: Build pinned UMI Moodle image
+        run: docker build --pull --tag umi-moodle:ci services/moodle

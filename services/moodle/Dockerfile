@@ -13,7 +13,7 @@ ARG PHPREDIS_VERSION=6.3.0
 RUN set -eux; \
     apt-get update; \
     apt-get install -y --no-install-recommends \
-        ghostscript poppler-utils locales util-linux \
+        ghostscript poppler-utils locales util-linux curl ca-certificates \
         libpq-dev libicu-dev libzip-dev libpng-dev libjpeg62-turbo-dev \
         libfreetype6-dev libwebp-dev libxml2-dev; \
     sed -i -e 's/^# *\(en_AU.UTF-8\)/\1/' -e 's/^# *\(en_US.UTF-8\)/\1/' /etc/locale.gen; \

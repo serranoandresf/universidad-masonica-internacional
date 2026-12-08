@@ -9,6 +9,7 @@ as_www() { setpriv --reuid=www-data --regid=www-data --init-groups -- "$@"; }
 if [ "$*" != "apache2-foreground" ]; then exec "$@"; fi
 
 : "${MOODLE_URL:?MOODLE_URL must be the public HTTPS URL of the campus}"
+case "$MOODLE_URL" in https://*) ;; *) log "MOODLE_URL must start with https://"; exit 1 ;; esac
 : "${MOODLE_DB_HOST:?MOODLE_DB_HOST is required}"
 : "${MOODLE_ADMIN_EMAIL:?MOODLE_ADMIN_EMAIL is required}"
 
@@ -65,4 +66,8 @@ if [ "${MOODLE_CRON_ENABLED:-true}" = "true" ]; then
 else
     log "Moodle cron scheduler is disabled"
 fi
+
+# Keep the site-level default timezone aligned with the institutional timezone.
+as_www php "$MOODLE_DIR/admin/cli/cfg.php" --name=timezone --set=America/Bogota
+
 exec docker-php-entrypoint "$@"
