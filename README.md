@@ -21,6 +21,7 @@ La aplicación PWA anterior se archiva en `legacy/academia-pwa/` como referencia
 - `ops/UMI_Legacy_Academia_Data_Preservation.md`: guía de rescate de datos locales antes de abandonar la PWA.
 - `ops/audit_legacy_backup.py`: auditor de integridad/inventario del JSON exportado (no modifica el archivo ni adjudica calificaciones).
 - `ops/UMI_Campus_Deployment_and_Acceptance.md`: configuración y pruebas.
+- `ops/UMI_Admissions_Privacy_and_Governance_Gate.md`: control de decisión de admisiones, privacidad y protección de menores.
 
 ## Código del campus
 El servicio Moodle se construye desde `services/moodle/`. La rama `umi-moodle-campus` prepara el código para revisión y despliegue en un entorno de pruebas.
