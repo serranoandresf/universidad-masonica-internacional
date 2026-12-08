@@ -17,6 +17,7 @@ La aplicación PWA anterior se archiva en `legacy/academia-pwa/` como referencia
 - `ops/UMI_Mapa_Categorias_Moodle_v1.csv`: mapa de categorías.
 - `ops/UMI_Moodle_Course_Upload_Shells_v1.csv`: 18 cascarones ocultos.
 - `ops/UMI_Course_Migration_Matrix.md`: estrategia de migración por nivel.
+- `ops/UMI_Legacy_Academia_Data_Preservation.md`: guía de rescate de datos locales antes de abandonar la PWA.
 - `ops/UMI_Campus_Deployment_and_Acceptance.md`: configuración y pruebas.
 
 ## Código del campus
