@@ -11,12 +11,18 @@ Este repositorio conserva la transición del proyecto anterior **ACADEMIA** haci
 - **Idioma de instalación:** español.
 - **Zona horaria de servidor:** America/Bogota.
 
-La aplicación PWA anterior no se utiliza como registro académico definitivo. Sus paquetes y materiales pueden servir como fuentes de migración, pero sus datos de `localStorage` e `IndexedDB` no sustituyen el expediente central de Moodle.
+La aplicación PWA anterior se archiva en `legacy/academia-pwa/` como referencia y fuente auxiliar. Sus datos `localStorage` e `IndexedDB` no sustituyen el expediente central de Moodle.
+
+## Provisión académica
+- `ops/UMI_Mapa_Categorias_Moodle_v1.csv`: mapa de categorías.
+- `ops/UMI_Moodle_Course_Upload_Shells_v1.csv`: 18 cascarones ocultos.
+- `ops/UMI_Course_Migration_Matrix.md`: estrategia de migración por nivel.
+- `ops/UMI_Campus_Deployment_and_Acceptance.md`: configuración y pruebas.
 
 ## Código del campus
-El servicio Moodle se construye desde `services/moodle/`. La guía de configuración, la identidad visual y las pruebas de aceptación están en `ops/`.
+El servicio Moodle se construye desde `services/moodle/`. La rama `umi-moodle-campus` prepara el código para revisión y despliegue en un entorno de pruebas.
 
 ## Estado
-La rama `umi-moodle-campus` prepara el código para revisión y despliegue en un entorno de pruebas. La existencia de estos archivos **no significa** que el campus esté publicado, que haya usuarios activos o que se hayan importado cursos.
+La existencia de código, CSV o paquetes **no significa** que el campus esté publicado, que haya usuarios activos o que se hayan importado cursos. Antes de abrir matrículas deben completarse dominio y HTTPS, instalación, respaldo restaurable de base de datos y archivos, roles/admisiones, configuración académica, importación piloto y pruebas de persistencia.
 
-Antes de abrir matrículas deben completarse, como mínimo: dominio y HTTPS, cuenta administrativa, respaldo restaurable de base de datos y archivos, roles/admisiones, configuración académica, importación piloto y pruebas de persistencia entre dispositivos.
+Moodle se descarga desde el sitio oficial y conserva su licencia GPL-3.0-or-later. Las imágenes base y dependencias mantienen sus licencias respectivas.
