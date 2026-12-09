@@ -1,6 +1,6 @@
 # Módulo Vídeo UMI
 
-Actividad Moodle 5.3 para vídeo protegido, reanudación entre dispositivos y registro de tiempo visto único.
+Complemento de actividad instalado en `public/mod/umivideo` en la distribución Moodle 5.3. Actividad para vídeo protegido, reanudación entre dispositivos y registro de tiempo visto único.
 
 - Los archivos se almacenan en el área privada de Moodle y se sirven mediante pluginfile tras comprobar inicio de sesión y capacidad del módulo.
 - La posición de reanudación y los intervalos vistos se guardan en PostgreSQL.

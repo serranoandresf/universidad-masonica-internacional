@@ -16,7 +16,7 @@ Moodle/PostgreSQL será la fuente de verdad académica. Los datos del navegador 
 
 ## Actividad de vídeo UMI
 
-- services/moodle/plugins/mod_umivideo/: actividad Moodle propia para vídeo protegido, avance sin duplicados, reanudación entre dispositivos, validación temporal de reportes, privacidad y respaldo.
+- services/moodle/plugins/mod_umivideo/: código fuente de la actividad Moodle propia, empaquetado en `public/mod/umivideo` dentro de la imagen para vídeo protegido, avance sin duplicados, reanudación entre dispositivos, validación temporal de reportes, privacidad y respaldo.
 - Requiere validación funcional en Moodle antes de habilitar estudiantes.
 
 ## Estructura del proyecto

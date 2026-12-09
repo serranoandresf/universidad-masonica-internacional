@@ -64,7 +64,8 @@ COPY config/healthz.php /usr/local/share/umi/health/healthz.php
 COPY config/config.php /var/www/moodle/config.php
 COPY scripts/ /usr/local/share/umi/scripts/
 COPY overlay/ /var/www/moodle/
-COPY plugins/mod_umivideo/ /var/www/moodle/mod/umivideo/
+COPY plugins/mod_umivideo/ /var/www/moodle/public/mod/umivideo/
+
 
 RUN set -eux; \
     install -m 0755 /usr/local/share/umi/scripts/umi-entrypoint.sh /usr/local/bin/umi-entrypoint.sh; \
@@ -76,14 +77,15 @@ RUN set -eux; \
     chmod -R go-w /var/www/moodle; \
     php -l /var/www/moodle/config.php; \
     for f in /usr/local/share/umi/scripts/*.php /usr/local/share/umi/health/*.php; do php -l "$f"; done; \
-    find /var/www/moodle/mod/umivideo -type f -name '*.php' -print0 | xargs -0 -n1 php -l; \
-    php -r '$xml = simplexml_load_file("/var/www/moodle/mod/umivideo/db/install.xml"); if (!$xml) { exit(1); }'; \
-    test -f /var/www/moodle/mod/umivideo/backup/moodle2/backup_umivideo_stepslib.php; \
-    test -f /var/www/moodle/mod/umivideo/backup/moodle2/restore_umivideo_stepslib.php; \
-    test -f /var/www/moodle/mod/umivideo/classes/completion/custom_completion.php; \
-    grep -F "annotate_files('mod_umivideo', 'video', 'id')" /var/www/moodle/mod/umivideo/backup/moodle2/backup_umivideo_stepslib.php; \
-    grep -F "add_related_files('mod_umivideo', 'video', 'umivideo')" /var/www/moodle/mod/umivideo/backup/moodle2/restore_umivideo_stepslib.php; \
-    php /var/www/moodle/mod/umivideo/tests/standalone_progress_test.php; \
+    test -d /var/www/moodle/public/mod/umivideo; \
+    find /var/www/moodle/public/mod/umivideo -type f -name '*.php' -print0 | xargs -0 -n1 php -l; \
+    php -r '$xml = simplexml_load_file("/var/www/moodle/public/mod/umivideo/db/install.xml"); if (!$xml) { exit(1); }'; \
+    test -f /var/www/moodle/public/mod/umivideo/backup/moodle2/backup_umivideo_stepslib.php; \
+    test -f /var/www/moodle/public/mod/umivideo/backup/moodle2/restore_umivideo_stepslib.php; \
+    test -f /var/www/moodle/public/mod/umivideo/classes/completion/custom_completion.php; \
+    grep -F "annotate_files('mod_umivideo', 'video', 'id')" /var/www/moodle/public/mod/umivideo/backup/moodle2/backup_umivideo_stepslib.php; \
+    grep -F "add_related_files('mod_umivideo', 'video', 'umivideo')" /var/www/moodle/public/mod/umivideo/backup/moodle2/restore_umivideo_stepslib.php; \
+    php /var/www/moodle/public/mod/umivideo/tests/standalone_progress_test.php; \
     sh -n /usr/local/bin/umi-entrypoint.sh; \
     sh -n /usr/local/bin/umi-cron-loop.sh; \
     apache2ctl -t

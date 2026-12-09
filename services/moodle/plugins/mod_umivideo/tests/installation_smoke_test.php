@@ -3,7 +3,7 @@
  * Run after a clean Moodle installation to verify mod_umivideo registration.
  */
 define('CLI_SCRIPT', true);
-require(dirname(__DIR__, 3) . '/config.php');
+require(dirname(__DIR__, 4) . '/config.php');
 
 global $DB;
 
