@@ -62,6 +62,9 @@ function umivideo_update_instance($data, $mform): bool {
     ]);
 
     $context = context_module::instance($data->coursemodule);
+    $oldfile = \mod_umivideo\local\video::get_file($context, $id);
+    $oldhash = $oldfile ? $oldfile->get_contenthash() : null;
+
     file_save_draft_area_files(
         $data->videofile ?? 0,
         $context->id,
@@ -71,7 +74,55 @@ function umivideo_update_instance($data, $mform): bool {
         ['subdirs' => 0, 'maxfiles' => 1]
     );
 
+    $newfile = \mod_umivideo\local\video::get_file($context, $id);
+    $newhash = $newfile ? $newfile->get_contenthash() : null;
+    if ($oldhash !== $newhash) {
+        // A replacement video has a different timeline; discard stale coverage and resume data.
+        umivideo_reset_progress($id);
+    }
+
     return true;
+}
+
+/**
+ * Clear stale playback data after the activity's video content changes.
+ *
+ * @param int $activityid
+ * @return void
+ */
+function umivideo_reset_progress(int $activityid): void {
+    global $DB;
+
+    $userids = $DB->get_fieldset_select(
+        'umivideo_progress',
+        'userid',
+        'umivideoid = :id',
+        ['id' => $activityid]
+    );
+    $progressids = $DB->get_fieldset_select(
+        'umivideo_progress',
+        'id',
+        'umivideoid = :id',
+        ['id' => $activityid]
+    );
+
+    if ($progressids) {
+        list($insql, $params) = $DB->get_in_or_equal($progressids, SQL_PARAMS_NAMED);
+        $DB->delete_records_select('umivideo_segment', "progressid {$insql}", $params);
+    }
+    $DB->delete_records('umivideo_progress', ['umivideoid' => $activityid]);
+
+    // Let Moodle recalculate completion for learners whose old video coverage was removed.
+    $cm = get_coursemodule_from_instance('umivideo', $activityid, 0, false, IGNORE_MISSING);
+    if ($cm && $userids) {
+        $course = get_course($cm->course);
+        $completion = new completion_info($course);
+        if ($completion->is_enabled($cm)) {
+            foreach (array_unique($userids) as $userid) {
+                $completion->update_state($cm, null, (int)$userid);
+            }
+        }
+    }
 }
 
 /**
@@ -191,7 +242,7 @@ function umivideo_get_completion_active_rule_descriptions($cm): array {
  * @param array $args
  * @param bool $forcedownload
  * @param array $options
- * @return bool
+ * @return void|bool
  */
 function umivideo_pluginfile(
     $course,
@@ -201,7 +252,7 @@ function umivideo_pluginfile(
     array $args,
     bool $forcedownload,
     array $options = []
-): bool {
+) {
     if ($context->contextlevel !== CONTEXT_MODULE || $filearea !== 'video') {
         return false;
     }
