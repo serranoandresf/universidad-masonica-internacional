@@ -4,8 +4,14 @@
  */
 define('CLI_SCRIPT', true);
 require(dirname(__DIR__, 4) . '/config.php');
+require_once($CFG->dirroot . '/lib/completionlib.php');
+
 
 global $DB;
+
+if (!defined('COMPLETION_TRACKING_AUTOMATIC') || !defined('COMPLETION_VIEW_NOT_REQUIRED')) {
+    throw new RuntimeException('Moodle completion constants were not loaded from lib/completionlib.php.');
+}
 
 $module = $DB->get_record('modules', ['name' => 'umivideo'], 'id', IGNORE_MISSING);
 if (!$module) {
