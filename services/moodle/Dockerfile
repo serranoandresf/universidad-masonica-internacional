@@ -78,6 +78,9 @@ RUN set -eux; \
     for f in /usr/local/share/umi/scripts/*.php /usr/local/share/umi/health/*.php; do php -l "$f"; done; \
     find /var/www/moodle/mod/umivideo -type f -name '*.php' -print0 | xargs -0 -n1 php -l; \
     php -r '$xml = simplexml_load_file("/var/www/moodle/mod/umivideo/db/install.xml"); if (!$xml) { exit(1); }'; \
+    test -f /var/www/moodle/mod/umivideo/backup/moodle2/backup_umivideo_stepslib.php; \
+    test -f /var/www/moodle/mod/umivideo/backup/moodle2/restore_umivideo_stepslib.php; \
+    php /var/www/moodle/mod/umivideo/tests/standalone_progress_test.php; \
     sh -n /usr/local/bin/umi-entrypoint.sh; \
     sh -n /usr/local/bin/umi-cron-loop.sh; \
     apache2ctl -t
