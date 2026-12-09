@@ -1,5 +1,6 @@
 <?php
 defined('MOODLE_INTERNAL') || die();
+require_once($CFG->dirroot . '/lib/completionlib.php');
 
 /**
  * Create a UMI video activity.
