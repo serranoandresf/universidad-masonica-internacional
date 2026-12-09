@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<XMLDB PATH="mod/umivideo/db" VERSION="20261208" COMMENT="XMLDB file for Moodle mod/umivideo"
+ xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xsi:noNamespaceSchemaLocation="../../../lib/xmldb/xmldb.xsd">
+ <TABLES>
+  <TABLE NAME="umivideo" COMMENT="UMI protected video activities">
+   <FIELDS>
+    <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+    <FIELD NAME="course" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+    <FIELD NAME="name" TYPE="char" LENGTH="255" NOTNULL="true" DEFAULT=""/>
+    <FIELD NAME="intro" TYPE="text" NOTNULL="true"/>
+    <FIELD NAME="introformat" TYPE="int" LENGTH="4" NOTNULL="true" DEFAULT="0"/>
+    <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+    <FIELD NAME="completionpercent" TYPE="int" LENGTH="3" NOTNULL="true" DEFAULT="90"/>
+    <FIELD NAME="completionwatched" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0"/>
+   </FIELDS>
+   <KEYS>
+    <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+    <KEY NAME="course_fk" TYPE="foreign" FIELDS="course" REFTABLE="course" REFFIELDS="id"/>
+   </KEYS>
+   <INDEXES><INDEX NAME="course_idx" UNIQUE="false" FIELDS="course"/></INDEXES>
+  </TABLE>
+  <TABLE NAME="umivideo_progress" COMMENT="Per-user video resume and unique coverage">
+   <FIELDS>
+    <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+    <FIELD NAME="umivideoid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+    <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+    <FIELD NAME="resumeat" TYPE="number" LENGTH="10" DECIMALS="2" NOTNULL="true" DEFAULT="0"/>
+    <FIELD NAME="duration" TYPE="number" LENGTH="10" DECIMALS="2" NOTNULL="true" DEFAULT="0"/>
+    <FIELD NAME="watchedseconds" TYPE="number" LENGTH="10" DECIMALS="2" NOTNULL="true" DEFAULT="0"/>
+    <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+    <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+   </FIELDS>
+   <KEYS>
+    <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+    <KEY NAME="activity_fk" TYPE="foreign" FIELDS="umivideoid" REFTABLE="umivideo" REFFIELDS="id"/>
+    <KEY NAME="user_fk" TYPE="foreign" FIELDS="userid" REFTABLE="user" REFFIELDS="id"/>
+   </KEYS>
+   <INDEXES>
+    <INDEX NAME="activity_user_uix" UNIQUE="true" FIELDS="umivideoid, userid"/>
+    <INDEX NAME="user_idx" UNIQUE="false" FIELDS="userid"/>
+   </INDEXES>
+  </TABLE>
+  <TABLE NAME="umivideo_segment" COMMENT="Non-overlapping watched intervals">
+   <FIELDS>
+    <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+    <FIELD NAME="progressid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+    <FIELD NAME="startseconds" TYPE="number" LENGTH="10" DECIMALS="2" NOTNULL="true" DEFAULT="0"/>
+    <FIELD NAME="endseconds" TYPE="number" LENGTH="10" DECIMALS="2" NOTNULL="true" DEFAULT="0"/>
+   </FIELDS>
+   <KEYS>
+    <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+    <KEY NAME="progress_fk" TYPE="foreign" FIELDS="progressid" REFTABLE="umivideo_progress" REFFIELDS="id"/>
+   </KEYS>
+   <INDEXES><INDEX NAME="progress_idx" UNIQUE="false" FIELDS="progressid"/></INDEXES>
+  </TABLE>
+ </TABLES>
+</XMLDB>

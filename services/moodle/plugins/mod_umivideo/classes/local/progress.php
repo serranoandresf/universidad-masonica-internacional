@@ -1,0 +1,42 @@
+<?php
+namespace mod_umivideo\local;
+defined('MOODLE_INTERNAL') || die();
+
+final class progress {
+ public static function merge_intervals(array $existing, float $newstart, float $newend, float $duration): array {
+  $ranges = [];
+  foreach ($existing as $row) {
+   $start = is_object($row) ? (float)$row->startseconds : (float)$row[0];
+   $end = is_object($row) ? (float)$row->endseconds : (float)$row[1];
+   $start = max(0.0, min($duration, $start));
+   $end = max(0.0, min($duration, $end));
+   if ($end > $start) {
+    $ranges[] = [$start, $end];
+   }
+  }
+  $newstart = max(0.0, min($duration, $newstart));
+  $newend = max(0.0, min($duration, $newend));
+  if ($newend > $newstart) {
+   $ranges[] = [$newstart, $newend];
+  }
+  usort($ranges, static fn($a, $b) => $a[0] <=> $b[0]);
+  $merged = [];
+  foreach ($ranges as $range) {
+   $last = count($merged) - 1;
+   if ($last >= 0 && $range[0] <= $merged[$last][1] + 0.01) {
+    $merged[$last][1] = max($merged[$last][1], $range[1]);
+   } else {
+    $merged[] = $range;
+   }
+  }
+  return $merged;
+ }
+
+ public static function total_seconds(array $ranges): float {
+  $total = 0.0;
+  foreach ($ranges as $range) {
+   $total += max(0.0, (float)$range[1] - (float)$range[0]);
+  }
+  return round($total, 2);
+ }
+}

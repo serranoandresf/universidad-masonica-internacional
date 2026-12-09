@@ -1,0 +1,106 @@
+<?php
+namespace mod_umivideo\external;
+defined('MOODLE_INTERNAL') || die();
+use core_external\external_api;
+use core_external\external_function_parameters;
+use core_external\external_single_structure;
+use core_external\external_value;
+use mod_umivideo\local\progress as calculator;
+
+class record_progress extends external_api {
+ public static function execute_parameters(): external_function_parameters {
+  return new external_function_parameters([
+   'cmid' => new external_value(PARAM_INT, 'Course module ID'),
+   'startseconds' => new external_value(PARAM_FLOAT, 'Interval start'),
+   'endseconds' => new external_value(PARAM_FLOAT, 'Interval end'),
+   'resumeat' => new external_value(PARAM_FLOAT, 'Current playback position'),
+   'duration' => new external_value(PARAM_FLOAT, 'Media duration'),
+  ]);
+ }
+ public static function execute(int $cmid, float $startseconds, float $endseconds,
+   float $resumeat, float $duration): array {
+  global $DB, $USER;
+  $p = self::validate_parameters(self::execute_parameters(), [
+   'cmid' => $cmid, 'startseconds' => $startseconds, 'endseconds' => $endseconds,
+   'resumeat' => $resumeat, 'duration' => $duration,
+  ]);
+  $cm = get_coursemodule_from_id('umivideo', $p['cmid'], 0, false, MUST_EXIST);
+  $course = get_course($cm->course);
+  require_login($course, false, $cm);
+  $context = \context_module::instance($cm->id);
+  self::validate_context($context);
+  require_capability('mod/umivideo:view', $context);
+  $activity = $DB->get_record('umivideo', ['id' => $cm->instance], '*', MUST_EXIST);
+  if (!is_finite($p['duration']) || $p['duration'] < 1 || $p['duration'] > 86400) {
+   throw new \invalid_parameter_exception('Invalid media duration.');
+  }
+  $factory = \core\lock\lock_config::get_lock_factory('mod_umivideo');
+  $lock = $factory->get_lock('progress_' . $activity->id . '_' . $USER->id, 10);
+  if (!$lock) {
+   throw new \moodle_exception('progresslock', 'mod_umivideo');
+  }
+  try {
+   $transaction = $DB->start_delegated_transaction();
+   $progress = $DB->get_record('umivideo_progress', [
+    'umivideoid' => $activity->id, 'userid' => $USER->id,
+   ]);
+   if (!$progress) {
+    $progress = (object)[
+     'umivideoid' => $activity->id, 'userid' => $USER->id,
+     'resumeat' => 0, 'duration' => $p['duration'], 'watchedseconds' => 0,
+     'timecreated' => time(), 'timemodified' => time(),
+    ];
+    $progress->id = $DB->insert_record('umivideo_progress', $progress);
+   }
+   $media = (float)$progress->duration;
+   if ($media <= 0) {
+    $media = (float)$p['duration'];
+   }
+   $progress->duration = $media;
+   $progress->resumeat = max(0.0, min($media, (float)$p['resumeat']));
+   $progress->timemodified = time();
+   $start = (float)$p['startseconds'];
+   $end = (float)$p['endseconds'];
+   $valid = is_finite($start) && is_finite($end) && $end > $start &&
+    ($end - $start) <= 20.0 && $start >= 0 && $end <= $media + 0.5;
+   $rows = $DB->get_records('umivideo_segment', ['progressid' => $progress->id], 'startseconds ASC');
+   $ranges = calculator::merge_intervals($rows, $valid ? $start : 0.0, $valid ? $end : 0.0, $media);
+   $DB->delete_records('umivideo_segment', ['progressid' => $progress->id]);
+   foreach ($ranges as $range) {
+    $DB->insert_record('umivideo_segment', (object)[
+     'progressid' => $progress->id,
+     'startseconds' => round($range[0], 2),
+     'endseconds' => round($range[1], 2),
+    ]);
+   }
+   $progress->watchedseconds = calculator::total_seconds($ranges);
+   $DB->update_record('umivideo_progress', $progress);
+   $percent = $media > 0 ? min(100.0, $progress->watchedseconds / $media * 100.0) : 0.0;
+   $complete = !empty($activity->completionwatched) && $percent >= (int)$activity->completionpercent;
+   if ($complete) {
+    $completion = new \completion_info($course);
+    if ($completion->is_enabled($cm)) {
+     $completion->update_state($cm, COMPLETION_COMPLETE, $USER->id);
+    }
+   }
+   $transaction->allow_commit();
+   return [
+    'resumeat' => (float)$progress->resumeat, 'duration' => $media,
+    'watchedseconds' => (float)$progress->watchedseconds, 'watchedpercent' => round($percent, 2),
+    'completed' => $complete, 'completionpercent' => (int)$activity->completionpercent,
+   ];
+  } finally {
+   $lock->release();
+  }
+ }
+ public static function execute_returns(): external_single_structure {
+  return new external_single_structure([
+   'resumeat' => new external_value(PARAM_FLOAT, 'Saved resume position'),
+   'duration' => new external_value(PARAM_FLOAT, 'Media duration'),
+   'watchedseconds' => new external_value(PARAM_FLOAT, 'Unique watched seconds'),
+   'watchedpercent' => new external_value(PARAM_FLOAT, 'Unique watched percent'),
+   'completed' => new external_value(PARAM_BOOL, 'Completion state'),
+   'completionpercent' => new external_value(PARAM_INT, 'Completion threshold'),
+  ]);
+ }
+}
