@@ -3,7 +3,7 @@
 **Producto:** Universidad Masónica Internacional (UMI)  
 **Rama de implementación:** `main`  
 **Núcleo:** Moodle 5.3.2  
-**Estado:** código preparado; despliegue e instalación aún no verificados.
+**Estado:** instalación limpia y pruebas de integración del módulo de vídeo verificadas en CI; despliegue de producción y aceptación en navegador aún pendientes.
 
 ## Identidad del sitio
 
@@ -60,7 +60,7 @@ Nunca incluir valores secretos en commits o documentación pública.
 
 1. Build y deployment en estado SUCCESS.
 2. Dominio propio, HTTPS válido y URL canónica.
-3. Instalación inicial completa y login administrativo verificado.
+3. Instalación limpia de Moodle y registro de `mod_umivideo` verificados en CI; en producción, instalación inicial completa y login administrativo verificado.
 4. Crear curso, reiniciar el servicio y comprobar que persiste.
 5. Subir un archivo, reiniciar y volver a descargarlo.
 6. Completar una actividad y cuestionario; comprobar el estado en otro navegador/dispositivo.
@@ -82,7 +82,7 @@ No abrir matrículas hasta superar las pruebas críticas. La zona horaria del si
 
 ## Límites abiertos
 
-- Seguimiento de vídeo: el módulo propio `mod_umivideo` ya está incorporado con persistencia en PostgreSQL, reanudación entre dispositivos, cobertura única y una regla de finalización configurable. Pendientes: instalación limpia confirmada por CI, pruebas de reproducción real, cambio de dispositivo, sustitución de archivo y restauración de curso.
+- Seguimiento de vídeo: `mod_umivideo` ya pasó pruebas CI de instalación, archivo privado, API de progreso, unión de intervalos, limitación de reportes, reanudación y finalización automática. Pendientes: vídeo decodificable en navegador, cambio de dispositivo real, sustitución del archivo y respaldo/restauración funcional de un curso.
 - Admisión masónica/familiar: diseñar verificación mínima separada del expediente académico.
 - Política jurídica y de privacidad: aprobación legal pendiente.
 - Cursos A1/A2/B1: localizar 18 paquetes individuales no encontrados en la auditoría del espacio compartido.
