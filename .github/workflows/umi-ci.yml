@@ -91,6 +91,9 @@ jobs:
           docker exec --user www-data umi-moodle-smoke \
             php /var/www/moodle/public/mod/umivideo/tests/installation_smoke_test.php
 
+          docker exec --user www-data umi-moodle-smoke \
+            php /var/www/moodle/public/mod/umivideo/tests/activity_runtime_smoke_test.php
+
           set +e
           docker exec --user www-data umi-moodle-smoke \
             php /var/www/moodle/admin/cli/upgrade.php --is-pending
