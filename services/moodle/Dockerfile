@@ -80,6 +80,7 @@ RUN set -eux; \
     php -r '$xml = simplexml_load_file("/var/www/moodle/mod/umivideo/db/install.xml"); if (!$xml) { exit(1); }'; \
     test -f /var/www/moodle/mod/umivideo/backup/moodle2/backup_umivideo_stepslib.php; \
     test -f /var/www/moodle/mod/umivideo/backup/moodle2/restore_umivideo_stepslib.php; \
+    test -f /var/www/moodle/mod/umivideo/classes/completion/custom_completion.php; \
     php /var/www/moodle/mod/umivideo/tests/standalone_progress_test.php; \
     sh -n /usr/local/bin/umi-entrypoint.sh; \
     sh -n /usr/local/bin/umi-cron-loop.sh; \

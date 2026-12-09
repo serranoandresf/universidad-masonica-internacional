@@ -214,26 +214,6 @@ function umivideo_get_coursemodule_info($coursemodule) {
 }
 
 /**
- * Human-readable description of active custom completion rules.
- *
- * @param cm_info|stdClass $cm
- * @return array
- */
-function umivideo_get_completion_active_rule_descriptions($cm): array {
-    if (empty($cm->customdata['customcompletionrules']) ||
-        $cm->completion != COMPLETION_TRACKING_AUTOMATIC) {
-        return [];
-    }
-
-    $rules = $cm->customdata['customcompletionrules'];
-    if (empty($rules['completionwatched'])) {
-        return [];
-    }
-
-    return [get_string('completionpercentdesc', 'mod_umivideo', (int)$rules['completionpercent'])];
-}
-
-/**
  * Serve the private video after checking login and activity capability.
  *
  * @param stdClass $course
