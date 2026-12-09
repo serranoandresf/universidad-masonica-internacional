@@ -30,6 +30,7 @@ Moodle/PostgreSQL será la fuente de verdad académica. Los datos del navegador 
 - ops/UMI_Mapa_Categorias_Moodle_v1.csv: mapa de categorías.
 - ops/UMI_Moodle_Course_Upload_Shells_v1.csv: 18 cascarones ocultos.
 - ops/UMI_Course_Migration_Matrix.md: estrategia de migración por nivel.
+- ops/UMI_C1_Source_Package_Audit_2026-12-09.md: evidencia de integridad de los seis paquetes C1.
 - ops/UMI_C2_Source_Package_Audit_2026-12-09.md: evidencia de integridad de los paquetes C2.1/C2.2 y brechas documentales C2.3–C2.6.
 - ops/UMI_A1_1_Question_Bank_Import_Plan.md: plan de bancos de preguntas A1.1.
 - ops/UMI_Campus_Deployment_and_Acceptance.md: pruebas de aceptación.
