@@ -132,16 +132,53 @@ class provider implements
    }
    $where[] = $field . ' = :' . $field;
   }
-  $ids = $DB->get_fieldset_select('umivideo_progress', 'id', implode(' AND ', $where), $conditions);
+  $wheresql = implode(' AND ', $where);
+  $userids = $DB->get_fieldset_select('umivideo_progress', 'userid', $wheresql, $conditions);
+  $ids = $DB->get_fieldset_select('umivideo_progress', 'id', $wheresql, $conditions);
   self::delete_segments($ids);
   $DB->delete_records('umivideo_progress', $conditions);
+
+  if (!empty($conditions['umivideoid'])) {
+   self::recalculate_completion((int)$conditions['umivideoid'], $userids);
+  }
  }
 
  private static function delete_progress_select(string $where, array $params): void {
   global $DB;
+  $userids = $DB->get_fieldset_select('umivideo_progress', 'userid', $where, $params);
   $ids = $DB->get_fieldset_select('umivideo_progress', 'id', $where, $params);
   self::delete_segments($ids);
   $DB->delete_records_select('umivideo_progress', $where, $params);
+
+  if (!empty($params['videoid'])) {
+   self::recalculate_completion((int)$params['videoid'], $userids);
+  }
+ }
+
+ /**
+  * Recalculate automatic activity completion after privacy deletion.
+  *
+  * @param int $activityid
+  * @param array $userids
+  */
+ private static function recalculate_completion(int $activityid, array $userids): void {
+  if (!$userids) {
+   return;
+  }
+
+  $cm = get_coursemodule_from_instance('umivideo', $activityid, 0, false, IGNORE_MISSING);
+  if (!$cm || $cm->completion != COMPLETION_TRACKING_AUTOMATIC) {
+   return;
+  }
+
+  $completion = new \completion_info(get_course($cm->course));
+  if (!$completion->is_enabled($cm)) {
+   return;
+  }
+
+  foreach (array_unique($userids) as $userid) {
+   $completion->update_state($cm, COMPLETION_UNKNOWN, (int)$userid);
+  }
  }
 
  private static function delete_segments(array $ids): void {
