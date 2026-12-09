@@ -4,11 +4,9 @@ on:
   push:
     branches:
       - main
-      - umi-moodle-campus
   pull_request:
     branches:
       - main
-      - umi-moodle-campus
 
 permissions:
   contents: read
