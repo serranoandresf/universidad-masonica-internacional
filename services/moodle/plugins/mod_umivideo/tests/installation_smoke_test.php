@@ -28,6 +28,31 @@ if ($completionclass::get_defined_custom_rules() !== ['completionwatched']) {
     throw new RuntimeException('Unexpected UMI video completion rule registration.');
 }
 
+require_once(\core_component::get_plugin_directory('mod', 'umivideo') . '/lib.php');
+$sampleid = $DB->insert_record('umivideo', (object)[
+    'course' => SITEID,
+    'name' => 'UMI installation test activity',
+    'intro' => '',
+    'introformat' => FORMAT_HTML,
+    'timemodified' => time(),
+    'completionpercent' => 85,
+    'completionwatched' => 1,
+]);
+try {
+    $cachedinfo = umivideo_get_coursemodule_info((object)[
+        'id' => 1,
+        'instance' => $sampleid,
+        'completion' => COMPLETION_TRACKING_AUTOMATIC,
+        'showdescription' => 0,
+    ]);
+    $rules = (array)($cachedinfo->customdata['customcompletionrules'] ?? []);
+    if (array_keys($rules) !== ['completionwatched'] || (int)$rules['completionwatched'] !== 85) {
+        throw new RuntimeException('Moodle custom completion metadata must expose only the configured video rule.');
+    }
+} finally {
+    $DB->delete_records('umivideo', ['id' => $sampleid]);
+}
+
 if (!class_exists(\mod_umivideo\external\get_progress::class) ||
         !class_exists(\mod_umivideo\external\record_progress::class)) {
     throw new RuntimeException('Moodle could not autoload the UMI video AJAX external functions.');
