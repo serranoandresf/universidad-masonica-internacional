@@ -11,6 +11,11 @@ on:
 permissions:
   contents: read
 
+# Keep only the newest CI run for a branch; stale builds waste runner time.
+concurrency:
+  group: umi-ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   validate-and-build:
     name: Validate, build and install-test UMI Moodle
