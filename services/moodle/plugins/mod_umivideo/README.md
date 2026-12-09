@@ -5,7 +5,7 @@ Actividad Moodle 5.3 para vídeo protegido, reanudación entre dispositivos y re
 - Los archivos se almacenan en el área privada de Moodle y se sirven mediante pluginfile tras comprobar inicio de sesión y capacidad del módulo.
 - La posición de reanudación y los intervalos vistos se guardan en PostgreSQL.
 - Los rangos solapados se fusionan, por lo que repetir un tramo no suma tiempo de cobertura dos veces.
-- Se puede configurar la finalización por porcentaje de reproducción único.
+- El profesor puede activar la regla nativa de finalización automática de Moodle y fijar el porcentaje único requerido.
 - La API de privacidad exporta y elimina el progreso personal.
 - El contenido y el vídeo se incluyen en respaldos/restauraciones de curso.
 
