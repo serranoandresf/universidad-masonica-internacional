@@ -135,7 +135,7 @@ class record_progress extends external_api {
             // Notify Moodle's completion engine so it re-evaluates the custom rule.
             $completion = new \completion_info($course);
             if ($completion->is_enabled($cm) && !empty($activity->completionwatched)) {
-                $completion->update_state($cm, COMPLETION_COMPLETE, $USER->id);
+                $completion->update_state($cm, COMPLETION_UNKNOWN, $USER->id);
             }
 
             $transaction->allow_commit();
