@@ -7,6 +7,7 @@ define('CLI_SCRIPT', true);
 require(dirname(__DIR__, 4) . '/config.php');
 require_once($CFG->dirroot . '/course/lib.php');
 require_once($CFG->dirroot . '/course/modlib.php');
+require_once($CFG->libdir . '/completionlib.php');
 
 global $DB, $CFG, $PAGE, $USER;
 
