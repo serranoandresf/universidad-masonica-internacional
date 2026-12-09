@@ -7,6 +7,7 @@ use core_external\external_function_parameters;
 use core_external\external_single_structure;
 use core_external\external_value;
 use mod_umivideo\local\progress as calculator;
+use mod_umivideo\local\video;
 
 class record_progress extends external_api {
     public static function execute_parameters(): external_function_parameters {
@@ -39,6 +40,9 @@ class record_progress extends external_api {
         require_capability('mod/umivideo:view', $context);
 
         $activity = $DB->get_record('umivideo', ['id' => $cm->instance], '*', MUST_EXIST);
+        if (!video::get_file($context, (int)$activity->id)) {
+            throw new \moodle_exception('novideo', 'mod_umivideo');
+        }
         if (!is_finite($params['duration']) || $params['duration'] < 1 || $params['duration'] > 86400) {
             throw new \invalid_parameter_exception('Invalid media duration.');
         }
@@ -55,6 +59,8 @@ class record_progress extends external_api {
                 'umivideoid' => $activity->id,
                 'userid' => $USER->id,
             ]);
+            $firstreport = !$progress;
+            $lastmodified = $firstreport ? time() : (int)$progress->timemodified;
 
             if (!$progress) {
                 $progress = (object)[
@@ -73,9 +79,11 @@ class record_progress extends external_api {
             if ($media <= 0) {
                 $media = (float)$params['duration'];
             }
+            if (!is_finite($params['resumeat'])) {
+                throw new \invalid_parameter_exception('Invalid resume position.');
+            }
             $progress->duration = $media;
             $progress->resumeat = max(0.0, min($media, (float)$params['resumeat']));
-            $progress->timemodified = time();
 
             $start = (float)$params['startseconds'];
             $end = (float)$params['endseconds'];
@@ -83,7 +91,26 @@ class record_progress extends external_api {
                 ($end - $start) <= 20.0 && $start >= 0 && $end <= $media + 0.5;
 
             $rows = $DB->get_records('umivideo_segment', ['progressid' => $progress->id], 'startseconds ASC');
+            $previouscoverage = calculator::total_seconds(array_map(
+                static function($row) {
+                    return [(float)$row->startseconds, (float)$row->endseconds];
+                },
+                array_values($rows)
+            ));
             $ranges = calculator::merge_intervals($rows, $valid ? $start : 0.0, $valid ? $end : 0.0, $media);
+            $candidatecoverage = calculator::total_seconds($ranges);
+            $elapsedseconds = max(0, time() - $lastmodified);
+
+            if (!calculator::accepts_new_coverage(
+                $previouscoverage,
+                $candidatecoverage,
+                $elapsedseconds,
+                $firstreport
+            )) {
+                // Discard a burst of reported coverage that exceeds elapsed server time.
+                $ranges = calculator::merge_intervals($rows, 0.0, 0.0, $media);
+            }
+            $progress->timemodified = time();
 
             $DB->delete_records('umivideo_segment', ['progressid' => $progress->id]);
             foreach ($ranges as $range) {

@@ -40,4 +40,12 @@ umi_video_assert(!$class::has_met_threshold(100.0, 100.0, 101), 'A threshold abo
 umi_video_assert(!$class::has_met_threshold(-1.0, 100.0, 50), 'Negative coverage is invalid.');
 umi_video_assert(!$class::has_met_threshold(NAN, 100.0, 50), 'Non-finite coverage is invalid.');
 
-echo "UMI video progress smoke tests passed (10 cases).\\n";
+
+umi_video_assert($class::accepts_new_coverage(0.0, 20.0, 0, true), 'The first report may contain a bounded 20-second interval.');
+umi_video_assert($class::accepts_new_coverage(10.0, 30.0, 10, false), 'A 2x playback interval should fit the elapsed-time window.');
+umi_video_assert(!$class::accepts_new_coverage(10.0, 20.0, 2, false), 'Rapid reports cannot add ten seconds after only two seconds.');
+umi_video_assert(!$class::accepts_new_coverage(10.0, 11.0, 0, false), 'Same-second bursts cannot add new watched coverage.');
+umi_video_assert($class::accepts_new_coverage(10.0, 10.0, 0, false), 'Replayed intervals do not add new coverage.');
+umi_video_assert(!$class::accepts_new_coverage(10.0, NAN, 5, false), 'Non-finite candidate coverage is rejected.');
+
+echo "UMI video progress smoke tests passed (16 cases).\n";

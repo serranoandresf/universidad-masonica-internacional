@@ -1,7 +1,7 @@
 <?php
 defined('MOODLE_INTERNAL') || die();
 $plugin->component = 'mod_umivideo';
-$plugin->version = 2026120803;
+$plugin->version = 2026120804;
 $plugin->requires = 2026100500;
 $plugin->maturity = MATURITY_ALPHA;
-$plugin->release = '0.1.1 (UMI pilot)';
+$plugin->release = '0.1.2 (UMI pilot)';
