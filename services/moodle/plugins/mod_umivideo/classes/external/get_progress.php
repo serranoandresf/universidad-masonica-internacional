@@ -35,7 +35,7 @@ class get_progress extends external_api {
    'duration' => $duration,
    'watchedseconds' => $watched,
    'watchedpercent' => round($percent, 2),
-   'completed' => !empty($activity->completionwatched) && $percent >= (int)$activity->completionpercent,
+   'completed' => !empty($activity->completionwatched) && \\mod_umivideo\\local\\progress::has_met_threshold($watched, $duration, (int)$activity->completionpercent),
    'completionpercent' => (int)$activity->completionpercent,
   ];
  }

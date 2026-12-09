@@ -1,5 +1,5 @@
 <?php
-require_once(__DIR__ . '/../../config.php');
+require_once(__DIR__ . '/../../../config.php');
 $id = required_param('id', PARAM_INT);
 $course = get_course($id);
 require_course_login($course);

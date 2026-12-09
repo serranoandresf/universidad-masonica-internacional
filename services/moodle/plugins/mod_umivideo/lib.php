@@ -205,9 +205,10 @@ function umivideo_get_coursemodule_info($coursemodule) {
         $info->content = format_module_intro('umivideo', $activity, $coursemodule->id, false);
     }
 
-    if ($coursemodule->completion == COMPLETION_TRACKING_AUTOMATIC) {
-        $info->customdata['customcompletionrules']['completionwatched'] = (int)$activity->completionwatched;
-        $info->customdata['customcompletionrules']['completionpercent'] = (int)$activity->completionpercent;
+    if ($coursemodule->completion == COMPLETION_TRACKING_AUTOMATIC && !empty($activity->completionwatched)) {
+        // Moodle expects every key in customcompletionrules to be a declared rule.
+        // Store the configured threshold as the value of the single completionwatched rule.
+        $info->customdata['customcompletionrules']['completionwatched'] = (int)$activity->completionpercent;
     }
 
     return $info;

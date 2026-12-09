@@ -1,5 +1,5 @@
 <?php
-require_once(__DIR__ . '/../../config.php');
+require_once(__DIR__ . '/../../../config.php');
 $id = required_param('id', PARAM_INT);
 $cm = get_coursemodule_from_id('umivideo', $id, 0, false, MUST_EXIST);
 $course = get_course($cm->course);

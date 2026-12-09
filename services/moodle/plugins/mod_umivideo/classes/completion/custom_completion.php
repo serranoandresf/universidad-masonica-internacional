@@ -62,8 +62,8 @@ class custom_completion extends activity_custom_completion {
      * @return array
      */
     public function get_custom_rule_descriptions(): array {
-        $rules = $this->cm->customdata['customcompletionrules'] ?? [];
-        $percent = (int)($rules['completionpercent'] ?? 90);
+        $rules = (array)$this->cm->get_custom_data();
+        $percent = (int)($rules['customcompletionrules']['completionwatched'] ?? 90);
 
         return [
             'completionwatched' => get_string('completionpercentdesc', 'mod_umivideo', $percent),
