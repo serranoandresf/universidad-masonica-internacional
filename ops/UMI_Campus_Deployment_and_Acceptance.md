@@ -82,7 +82,7 @@ No abrir matrículas hasta superar las pruebas críticas. La zona horaria del si
 
 ## Límites abiertos
 
-- Seguimiento de posición/cobertura de video entre dispositivos: requiere actividad con persistencia de servidor y pruebas; un MP4 incrustado no lo garantiza.
+- Seguimiento de vídeo: el módulo propio `mod_umivideo` ya está incorporado con persistencia en PostgreSQL, reanudación entre dispositivos, cobertura única y una regla de finalización configurable. Pendientes: instalación limpia confirmada por CI, pruebas de reproducción real, cambio de dispositivo, sustitución de archivo y restauración de curso.
 - Admisión masónica/familiar: diseñar verificación mínima separada del expediente académico.
 - Política jurídica y de privacidad: aprobación legal pendiente.
 - Cursos A1/A2/B1: localizar 18 paquetes individuales no encontrados en la auditoría del espacio compartido.

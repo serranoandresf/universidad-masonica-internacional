@@ -37,7 +37,7 @@ Moodle/PostgreSQL será la fuente de verdad académica. Los datos del navegador 
 
 ## Estado real
 
-La rama principal ya superó anteriormente la validación de catálogos, la prueba interna del auditor y la construcción de imagen Moodle. El CI incluye una instalación limpia de Moodle con PostgreSQL y verifica el registro del módulo de vídeo, sus tablas, la regla de finalización y las funciones AJAX. Esto no significa que el campus esté desplegado, publicado o listo para matricular estudiantes. Faltan instalación en Railway, dominio y HTTPS, cuenta administrativa, respaldos restaurables, política de admisiones, importación piloto y pruebas reales.
+La rama principal ya ha superado validaciones de catálogo y construcciones previas de la imagen Moodle. El flujo actual añade una instalación limpia de Moodle con PostgreSQL y verifica el registro del módulo de vídeo, sus tablas, la regla de finalización y las funciones AJAX; la ejecución de esa prueba sigue pendiente de confirmación. Esto no significa que el campus esté desplegado, publicado o listo para matricular estudiantes. Faltan instalación en Railway, dominio y HTTPS, cuenta administrativa, respaldos restaurables, política de admisiones, importación piloto y pruebas reales.
 
 Todos los cursos de provisión están ocultos. No abrir matrículas ni activar autoinscripción hasta completar las puertas de aceptación.
 
