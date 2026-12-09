@@ -17,7 +17,7 @@ Moodle/PostgreSQL será la fuente de verdad académica. Los datos del navegador 
 ## Actividad de vídeo UMI
 
 - services/moodle/plugins/mod_umivideo/: código fuente de la actividad Moodle propia, empaquetado en `public/mod/umivideo` dentro de la imagen para vídeo protegido, avance sin duplicados, reanudación entre dispositivos, validación temporal de reportes, privacidad y respaldo.
-- El CI instala Moodle 5.3.2 sobre PostgreSQL 18 y prueba el registro de la actividad, la creación de una actividad oculta, el archivo privado, la API de progreso, la unión de intervalos, la reanudación y la finalización de Moodle. La reproducción decodificable en navegador y la prueba entre dispositivos reales siguen pendientes.
+- La instalación limpia de Moodle 5.3.2 sobre PostgreSQL 18 y el registro de la actividad ya se verificaron en CI. El flujo más reciente incorpora además una prueba de integración que crea una actividad oculta y comprueba archivo privado, API de progreso, unión de intervalos, reanudación y finalización; el resultado de esa nueva prueba está pendiente de confirmación. La reproducción decodificable en navegador y la prueba entre dispositivos reales siguen pendientes.
 
 ## Estructura del proyecto
 
@@ -37,7 +37,7 @@ Moodle/PostgreSQL será la fuente de verdad académica. Los datos del navegador 
 
 ## Estado real
 
-La rama principal ya ha superado una instalación limpia de Moodle 5.3.2 con PostgreSQL 18. El CI confirma el registro del módulo de vídeo, sus tres tablas, la regla de finalización, las funciones AJAX y un flujo de uso que crea actividad, almacena el archivo de prueba, guarda avance único, comprueba reanudación y verifica la finalización de Moodle. La prueba usa un archivo de muestra y no sustituye la validación de reproducción en navegador ni el cambio de dispositivo real. Esto no significa que el campus esté desplegado, publicado o listo para matricular estudiantes. Faltan instalación en Railway, dominio y HTTPS, cuenta administrativa, respaldos restaurables, política de admisiones, importación piloto y pruebas reales.
+La rama principal ya ha superado una instalación limpia de Moodle 5.3.2 con PostgreSQL 18 y el CI ha confirmado el registro del módulo de vídeo, sus tres tablas, la regla de finalización y las funciones AJAX. El flujo más reciente incluye una prueba de uso que crea actividad, guarda avance único, comprueba reanudación y verifica la finalización de Moodle; su ejecución aún está pendiente de confirmación. La prueba usa un archivo de muestra y no sustituye la validación de reproducción en navegador ni el cambio de dispositivo real. Esto no significa que el campus esté desplegado, publicado o listo para matricular estudiantes. Faltan instalación en Railway, dominio y HTTPS, cuenta administrativa, respaldos restaurables, política de admisiones, importación piloto y pruebas reales.
 
 Todos los cursos de provisión están ocultos. No abrir matrículas ni activar autoinscripción hasta completar las puertas de aceptación.
 

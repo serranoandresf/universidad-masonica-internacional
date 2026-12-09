@@ -3,7 +3,7 @@
 **Producto:** Universidad Masónica Internacional (UMI)  
 **Rama de implementación:** `main`  
 **Núcleo:** Moodle 5.3.2  
-**Estado:** instalación limpia y pruebas de integración del módulo de vídeo verificadas en CI; despliegue de producción y aceptación en navegador aún pendientes.
+**Estado:** instalación limpia y registro del módulo verificados en CI; prueba ampliada de integración del módulo en ejecución; despliegue de producción y aceptación en navegador aún pendientes.
 
 ## Identidad del sitio
 
@@ -82,7 +82,7 @@ No abrir matrículas hasta superar las pruebas críticas. La zona horaria del si
 
 ## Límites abiertos
 
-- Seguimiento de vídeo: `mod_umivideo` ya pasó pruebas CI de instalación, archivo privado, API de progreso, unión de intervalos, limitación de reportes, reanudación y finalización automática. Pendientes: vídeo decodificable en navegador, cambio de dispositivo real, sustitución del archivo y respaldo/restauración funcional de un curso.
+- Seguimiento de vídeo: `mod_umivideo` ya pasó la instalación limpia, el registro del módulo, la comprobación de sus tablas y el descubrimiento de la regla de finalización. El CI actual añade una prueba de uso que cubre archivo privado, API de progreso, unión de intervalos, limitación de reportes, reanudación y finalización automática; resultado pendiente. También faltan vídeo decodificable en navegador, cambio de dispositivo real, sustitución del archivo y respaldo/restauración funcional de un curso.
 - Admisión masónica/familiar: diseñar verificación mínima separada del expediente académico.
 - Política jurídica y de privacidad: aprobación legal pendiente.
 - Cursos A1/A2/B1: localizar 18 paquetes individuales no encontrados en la auditoría del espacio compartido.
