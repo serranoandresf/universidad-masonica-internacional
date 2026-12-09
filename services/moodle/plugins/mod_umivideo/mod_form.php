@@ -84,10 +84,13 @@ class mod_umivideo_mod_form extends moodleform_mod {
 
         $suffix = $this->get_suffix();
         $enabledname = 'completionwatchedenabled' . $suffix;
-        $defaultvalues[$enabledname] = !empty($defaultvalues['completionwatched']) ? 1 : 0;
+        $percentname = 'completionpercent' . $suffix;
 
-        if (empty($defaultvalues['completionpercent'])) {
-            $defaultvalues['completionpercent'] = 90;
+        $defaultvalues[$enabledname] = !empty($defaultvalues['completionwatched']) ? 1 : 0;
+        if (empty($defaultvalues[$percentname])) {
+            $defaultvalues[$percentname] = !empty($defaultvalues['completionpercent'])
+                ? (int)$defaultvalues['completionpercent']
+                : 90;
         }
 
         if (empty($this->current->instance) || empty($this->current->coursemodule)) {
@@ -125,13 +128,17 @@ class mod_umivideo_mod_form extends moodleform_mod {
         $automatic = !empty($data->{$completionname}) &&
             $data->{$completionname} == COMPLETION_TRACKING_AUTOMATIC;
 
+        $percentname = 'completionpercent' . $suffix;
+        $selectedpercent = (int)($data->{$percentname} ?? 90);
+
         if (empty($data->{$enabledname}) || !$automatic) {
             $data->completionwatched = 0;
+            $data->completionpercent = 90;
             return;
         }
 
         $data->completionwatched = 1;
-        $data->completionpercent = min(100, max(1, (int)$data->completionpercent));
+        $data->completionpercent = min(100, max(1, $selectedpercent));
     }
 
     public function validation($data, $files): array {
