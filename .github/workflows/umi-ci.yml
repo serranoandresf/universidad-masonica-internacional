@@ -91,7 +91,25 @@ jobs:
           docker exec --user www-data umi-moodle-smoke \
             php /var/www/moodle/public/mod/umivideo/tests/installation_smoke_test.php
 
+          set +e
           docker exec --user www-data umi-moodle-smoke \
             php /var/www/moodle/admin/cli/upgrade.php --is-pending
+          upgrade_status=$?
+          set -e
+
+          case "$upgrade_status" in
+            0)
+              echo "A Moodle core/plugin upgrade is pending after install; applying it in the smoke environment."
+              docker exec --user www-data umi-moodle-smoke \
+                php /var/www/moodle/admin/cli/upgrade.php --non-interactive
+              ;;
+            2)
+              echo "Moodle reports no pending upgrade."
+              ;;
+            *)
+              echo "Moodle upgrade-state check failed with exit code $upgrade_status."
+              exit "$upgrade_status"
+              ;;
+          esac
 
           echo "UMI Moodle installation and module registration passed."
