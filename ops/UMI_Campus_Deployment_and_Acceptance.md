@@ -1,7 +1,7 @@
 # UMI — despliegue y aceptación del campus
 
 **Producto:** Universidad Masónica Internacional (UMI)  
-**Rama de implementación:** `umi-moodle-campus`  
+**Rama de implementación:** `main`  
 **Núcleo:** Moodle 5.3.2  
 **Estado:** código preparado; despliegue e instalación aún no verificados.
 
@@ -89,7 +89,3 @@ No abrir matrículas hasta superar las pruebas críticas. La zona horaria del si
 - B2.1–B2.6: aprobar formalmente el mapa a U19–U24.
 - B2.7–B2.10 son materiales suplementarios, no unidades del índice base de 36.
 - Audio C2: una pista por aprobar y 22 no generadas, según inventario.
-
-## Aplicación anterior
-
-La PWA ACADEMIA se conserva solo como fuente auxiliar de material. Su almacenamiento local no es fuente de verdad ni garantiza la conservación institucional del progreso. Moodle registra el avance académico en PostgreSQL y los archivos en almacenamiento persistente.
