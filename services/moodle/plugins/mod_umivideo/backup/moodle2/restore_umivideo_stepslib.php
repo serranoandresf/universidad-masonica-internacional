@@ -29,6 +29,7 @@ class restore_umivideo_activity_structure_step extends restore_activity_structur
 
     protected function after_execute(): void {
         $this->add_related_files('mod_umivideo', 'intro', null);
-        $this->add_related_files('mod_umivideo', 'video', null);
+        // Match the file area's old itemid to the restored activity's id mapping.
+        $this->add_related_files('mod_umivideo', 'video', 'umivideo');
     }
 }
