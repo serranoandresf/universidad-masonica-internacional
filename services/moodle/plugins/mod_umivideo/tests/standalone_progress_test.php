@@ -1,6 +1,6 @@
 <?php
 /**
- * Standalone smoke tests for interval merging. No DB or PHPUnit required.
+ * Standalone smoke tests for interval merging and completion thresholds. No DB or PHPUnit required.
  */
 define('MOODLE_INTERNAL', true);
 require_once(__DIR__ . '/../classes/local/progress.php');
@@ -32,4 +32,12 @@ umi_video_assert($class::total_seconds($clipped) === 20.0, 'Clipped total should
 $empty = $class::merge_intervals([], 20, 20, 100);
 umi_video_assert($empty === [], 'Zero-length intervals must not add coverage.');
 
-echo "UMI video interval smoke tests passed (4 cases).\n";
+
+umi_video_assert($class::has_met_threshold(90.0, 100.0, 90), 'Exactly 90 percent must satisfy a 90 percent rule.');
+umi_video_assert(!$class::has_met_threshold(89.99, 100.0, 90), 'Coverage below the threshold must remain incomplete.');
+umi_video_assert(!$class::has_met_threshold(30.0, 0.0, 90), 'A zero media duration cannot complete.');
+umi_video_assert(!$class::has_met_threshold(100.0, 100.0, 101), 'A threshold above 100 percent is invalid.');
+umi_video_assert(!$class::has_met_threshold(-1.0, 100.0, 50), 'Negative coverage is invalid.');
+umi_video_assert(!$class::has_met_threshold(NAN, 100.0, 50), 'Non-finite coverage is invalid.');
+
+echo "UMI video progress smoke tests passed (10 cases).\\n";

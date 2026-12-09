@@ -99,7 +99,11 @@ class record_progress extends external_api {
 
             $percent = $media > 0 ? min(100.0, $progress->watchedseconds / $media * 100.0) : 0.0;
             $completed = !empty($activity->completionwatched) &&
-                $percent >= (int)$activity->completionpercent;
+                calculator::has_met_threshold(
+                    (float)$progress->watchedseconds,
+                    $media,
+                    (int)$activity->completionpercent
+                );
 
             // Notify Moodle's completion engine so it re-evaluates the custom rule.
             $completion = new \completion_info($course);

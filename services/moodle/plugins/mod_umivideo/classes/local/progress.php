@@ -32,6 +32,15 @@ final class progress {
   return $merged;
  }
 
+ public static function has_met_threshold(float $watched, float $duration, int $percent): bool {
+  if (!is_finite($watched) || !is_finite($duration) || $duration <= 0 ||
+      $watched < 0 || $percent < 1 || $percent > 100) {
+   return false;
+  }
+  $required = $duration * ($percent / 100);
+  return $watched >= $required;
+ }
+
  public static function total_seconds(array $ranges): float {
   $total = 0.0;
   foreach ($ranges as $range) {

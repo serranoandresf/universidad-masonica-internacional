@@ -40,10 +40,11 @@ class custom_completion extends activity_custom_completion {
             return COMPLETION_INCOMPLETE;
         }
 
-        $required = (float)$progress->duration * ((int)$activity->completionpercent / 100);
-        return (float)$progress->watchedseconds >= $required
-            ? COMPLETION_COMPLETE
-            : COMPLETION_INCOMPLETE;
+        return \mod_umivideo\local\progress::has_met_threshold(
+            (float)$progress->watchedseconds,
+            (float)$progress->duration,
+            (int)$activity->completionpercent
+        ) ? COMPLETION_COMPLETE : COMPLETION_INCOMPLETE;
     }
 
     /**

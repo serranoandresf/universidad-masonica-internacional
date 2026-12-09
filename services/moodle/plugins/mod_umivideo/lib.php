@@ -263,33 +263,3 @@ function umivideo_pluginfile(
 
     send_stored_file($file, 0, 0, false, $options);
 }
-
-/**
- * Evaluate Moodle's custom automatic-completion condition.
- *
- * @param stdClass $course
- * @param stdClass $cm
- * @param int $userid
- * @param int $type
- * @return bool|int
- */
-function umivideo_get_completion_state($course, $cm, $userid, $type) {
-    global $DB;
-
-    $activity = $DB->get_record('umivideo', ['id' => $cm->instance], '*', IGNORE_MISSING);
-    if (!$activity || empty($activity->completionwatched)) {
-        return $type;
-    }
-
-    $progress = $DB->get_record('umivideo_progress', [
-        'umivideoid' => $activity->id,
-        'userid' => $userid,
-    ]);
-
-    if (!$progress || $progress->duration <= 0) {
-        return false;
-    }
-
-    $required = (float)$progress->duration * ((int)$activity->completionpercent / 100);
-    return (float)$progress->watchedseconds >= $required;
-}
