@@ -1,5 +1,7 @@
 <?php
 defined('MOODLE_INTERNAL') || die();
+
+require_once($CFG->dirroot . '/mod/umivideo/backup/moodle2/restore_umivideo_stepslib.php');
 class restore_umivideo_activity_task extends restore_activity_task {
  protected function define_my_settings(): void {}
  protected function define_my_steps(): void {

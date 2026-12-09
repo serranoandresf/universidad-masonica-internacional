@@ -59,6 +59,15 @@ try {
     $DB->delete_records('umivideo', ['id' => $sampleid]);
 }
 
+$plugindir = \core_component::get_plugin_directory('mod', 'umivideo');
+require_once($plugindir . '/backup/moodle2/backup_umivideo_activity_task.class.php');
+require_once($plugindir . '/backup/moodle2/restore_umivideo_activity_task.class.php');
+
+if (!class_exists('backup_umivideo_activity_structure_step') ||
+        !class_exists('restore_umivideo_activity_structure_step')) {
+    throw new RuntimeException('Moodle could not load the UMI video backup/restore structure classes.');
+}
+
 if (!class_exists(\mod_umivideo\external\get_progress::class) ||
         !class_exists(\mod_umivideo\external\record_progress::class)) {
     throw new RuntimeException('Moodle could not autoload the UMI video AJAX external functions.');

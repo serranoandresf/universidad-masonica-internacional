@@ -82,6 +82,8 @@ RUN set -eux; \
     php -r '$xml = simplexml_load_file("/var/www/moodle/public/mod/umivideo/db/install.xml"); if (!$xml) { exit(1); }'; \
     test -f /var/www/moodle/public/mod/umivideo/backup/moodle2/backup_umivideo_stepslib.php; \
     test -f /var/www/moodle/public/mod/umivideo/backup/moodle2/restore_umivideo_stepslib.php; \
+    grep -F "backup_umivideo_stepslib.php" /var/www/moodle/public/mod/umivideo/backup/moodle2/backup_umivideo_activity_task.class.php; \
+    grep -F "restore_umivideo_stepslib.php" /var/www/moodle/public/mod/umivideo/backup/moodle2/restore_umivideo_activity_task.class.php; \
     test -f /var/www/moodle/public/mod/umivideo/classes/completion/custom_completion.php; \
     grep -F "annotate_files('mod_umivideo', 'video', 'id')" /var/www/moodle/public/mod/umivideo/backup/moodle2/backup_umivideo_stepslib.php; \
     grep -F "add_related_files('mod_umivideo', 'video', 'umivideo')" /var/www/moodle/public/mod/umivideo/backup/moodle2/restore_umivideo_stepslib.php; \
