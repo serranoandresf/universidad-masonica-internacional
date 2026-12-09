@@ -141,10 +141,9 @@ try {
 
     echo "UMI video runtime smoke test passed (activity, private file, progress API, overlap, pacing, resume and completion).\\n";
 } finally {
-    if ($DB->record_exists('umivideo', ['id' => $activityid])) {
-        umivideo_delete_instance($activityid);
-    }
     if ($DB->record_exists('course_modules', ['id' => $cmid])) {
         course_delete_module($cmid);
+    } else if ($DB->record_exists('umivideo', ['id' => $activityid])) {
+        umivideo_delete_instance($activityid);
     }
 }
