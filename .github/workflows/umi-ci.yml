@@ -13,8 +13,22 @@ permissions:
 
 jobs:
   validate-and-build:
-    name: Validate catalog and build Moodle image
+    name: Validate, build and install-test UMI Moodle
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_DB: umi
+          POSTGRES_USER: umi
+          POSTGRES_PASSWORD: umi-ci-only-password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U umi -d umi"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 12
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -24,3 +38,60 @@ jobs:
 
       - name: Build pinned UMI Moodle image
         run: docker build --pull --tag umi-moodle:ci services/moodle
+
+      - name: Install Moodle and verify UMI video module
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --detach \
+            --name umi-moodle-smoke \
+            --network host \
+            --env MOODLE_URL=https://umi-ci.example.invalid \
+            --env MOODLE_DB_HOST=127.0.0.1 \
+            --env MOODLE_DB_PORT=5432 \
+            --env MOODLE_DB_NAME=umi \
+            --env MOODLE_DB_USER=umi \
+            --env MOODLE_DB_PASSWORD=umi-ci-only-password \
+            --env MOODLE_DB_WAIT_SECONDS=120 \
+            --env MOODLE_ADMIN_EMAIL=umi-ci@example.invalid \
+            --env MOODLE_ADMIN_PASSWORD='Umi-CI-Only-2026!Pass' \
+            --env MOODLE_ADMIN_USER=admin \
+            --env MOODLE_LANG=es \
+            --env MOODLE_CRON_ENABLED=false \
+            umi-moodle:ci
+
+          cleanup() {
+            status=$?
+            if [ "$status" -ne 0 ]; then
+              docker logs umi-moodle-smoke || true
+            fi
+            docker rm -f umi-moodle-smoke >/dev/null 2>&1 || true
+            exit "$status"
+          }
+          trap cleanup EXIT
+
+          ready=false
+          for attempt in $(seq 1 72); do
+            if curl --fail --silent http://127.0.0.1/healthz >/dev/null; then
+              ready=true
+              break
+            fi
+            if [ "$(docker inspect -f '{{.State.Running}}' umi-moodle-smoke)" != "true" ]; then
+              echo "Moodle container exited before health check became ready."
+              exit 1
+            fi
+            sleep 5
+          done
+
+          if [ "$ready" != "true" ]; then
+            echo "Moodle did not become ready within six minutes."
+            exit 1
+          fi
+
+          docker exec --user www-data umi-moodle-smoke \
+            php /var/www/moodle/mod/umivideo/tests/installation_smoke_test.php
+
+          docker exec --user www-data umi-moodle-smoke \
+            php /var/www/moodle/admin/cli/upgrade.php --is-pending
+
+          echo "UMI Moodle installation and module registration passed."
