@@ -1,6 +1,6 @@
 # Universidad Masónica Internacional (UMI)
 
-Este repositorio contiene únicamente el producto institucional UMI: su campus, configuración, documentación académica, herramientas de validación y despliegue. No es un repositorio de una aplicación genérica de academia.
+Este repositorio contiene únicamente el producto institucional UMI: su campus, configuración, documentación académica, herramientas de validación y despliegue. Es el repositorio central del campus y de la operación institucional de UMI.
 
 ## Plataforma central
 
