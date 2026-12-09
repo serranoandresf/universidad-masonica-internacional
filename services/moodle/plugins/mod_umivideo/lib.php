@@ -114,12 +114,13 @@ function umivideo_reset_progress(int $activityid): void {
 
     // Let Moodle recalculate completion for learners whose old video coverage was removed.
     $cm = get_coursemodule_from_instance('umivideo', $activityid, 0, false, IGNORE_MISSING);
-    if ($cm && $userids) {
+    if ($cm && $userids && $cm->completion == COMPLETION_TRACKING_AUTOMATIC) {
         $course = get_course($cm->course);
         $completion = new completion_info($course);
         if ($completion->is_enabled($cm)) {
             foreach (array_unique($userids) as $userid) {
-                $completion->update_state($cm, null, (int)$userid);
+                // Re-evaluate in both directions because a different media file may invalidate completion.
+                $completion->update_state($cm, COMPLETION_UNKNOWN, (int)$userid);
             }
         }
     }
